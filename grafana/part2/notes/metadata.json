@@ -1,0 +1,12 @@
+{
+  "topic": "Grafana",
+  "part": 2,
+  "generated_at": "2026-12-02T16:04:15.863672",
+  "dry_run": false,
+  "engine": "gemini",
+  "files": {
+    "notes": "/grafana/part2/notes/summary.md",
+    "pdf": "/grafana/part2/pdf/grafana-part2.pdf",
+    "presentation": "/grafana/part2/presentation/grafana-part2.pptx"
+  }
+}
