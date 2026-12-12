@@ -53,10 +53,10 @@
     "Monitoring (Part 3)",
     "Grafana (Part 1)",
     "Grafana (Part 2)",
-    "Grafana (Part 3)"
+    "Grafana (Part 3)",
+    "Prometheus (Part 1)"
   ],
   "pending": [
-    "Prometheus (Part 1)",
     "Prometheus (Part 2)",
     "Prometheus (Part 3)",
     "ELK Stack (Part 1)",
@@ -150,8 +150,8 @@
     "Production deployment strategies (Part 2)",
     "Production deployment strategies (Part 3)"
   ],
-  "percentage": 36.73,
-  "last_run": "2026-12-09T04:28:50.976043",
+  "percentage": 37.41,
+  "last_run": "2026-12-12T10:23:56.755134",
   "history": [
     {
       "topic": "Linux (Part 1)",
@@ -368,6 +368,10 @@
     {
       "topic": "Grafana (Part 3)",
       "timestamp": "2026-12-09T04:28:50.976043"
+    },
+    {
+      "topic": "Prometheus (Part 1)",
+      "timestamp": "2026-12-12T10:23:56.755134"
     }
   ]
 }

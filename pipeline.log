@@ -4022,3 +4022,123 @@ Please retry in 6h54.232962506s. [links {
 2026-12-09 04:28:52,845 [INFO] Successfully delivered study guides to your mailbox.
 2026-12-09 04:28:52,845 [INFO] Initiating Git check-in for topic: Grafana (Part 3) at root /home/runner/work/devops_learning_pipeline/devops_learning_pipeline
 2026-12-09 04:28:52,845 [INFO] Staging files...
+2026-12-12 10:19:31,362 [INFO] Pipeline started processing topic: 'Prometheus' | Part: 1
+2026-12-12 10:19:31,362 [INFO] Ensuring folder structure...
+2026-12-12 10:19:31,363 [INFO] Ensured folder: /home/runner/work/devops_learning_pipeline/devops_learning_pipeline/prometheus/part1
+2026-12-12 10:19:31,363 [INFO] Ensured folder: /home/runner/work/devops_learning_pipeline/devops_learning_pipeline/prometheus/part1/presentation
+2026-12-12 10:19:31,363 [INFO] Ensured folder: /home/runner/work/devops_learning_pipeline/devops_learning_pipeline/prometheus/part1/pdf
+2026-12-12 10:19:31,363 [INFO] Ensured folder: /home/runner/work/devops_learning_pipeline/devops_learning_pipeline/prometheus/part1/assets/diagrams
+2026-12-12 10:19:31,363 [INFO] Ensured folder: /home/runner/work/devops_learning_pipeline/devops_learning_pipeline/prometheus/part1/notes
+2026-12-12 10:19:31,363 [INFO] Executing deep technical research for Prometheus Part 1...
+2026-12-12 10:19:31,363 [INFO] Initiating deep research for topic: Prometheus | Part: 1 using API: gemini
+2026-12-12 10:19:31,363 [INFO] Stage 1/3: Generating Study Guide for Part 1...
+2026-12-12 10:19:31,878 [INFO] Available models in catalog: ['models/gemini-3.5-flash', 'models/gemini-2.5-flash', 'models/gemini-flash-latest']
+2026-12-12 10:19:31,878 [INFO] Selected model for attempt 1/3: models/gemini-3.5-flash
+2026-12-12 10:19:31,878 [INFO] Invoking model models/gemini-3.5-flash (attempt 1/3, temp=0.7)...
+2026-12-12 10:20:46,028 [INFO] Stage 2/3: Generating Interview Preparation Section (Q1 to Q20)...
+2026-12-12 10:20:46,159 [INFO] Available models in catalog: ['models/gemini-3.5-flash', 'models/gemini-2.5-flash', 'models/gemini-flash-latest']
+2026-12-12 10:20:46,159 [INFO] Selected model for attempt 1/3: models/gemini-3.5-flash
+2026-12-12 10:20:46,159 [INFO] Invoking model models/gemini-3.5-flash (attempt 1/3, temp=0.7)...
+2026-12-12 10:23:04,056 [INFO] Stage 3/3: Generating structured PowerPoint outlines...
+2026-12-12 10:23:04,195 [INFO] Available models in catalog: ['models/gemini-3.5-flash', 'models/gemini-2.5-flash', 'models/gemini-flash-latest']
+2026-12-12 10:23:04,195 [INFO] Selected model for attempt 1/3: models/gemini-3.5-flash
+2026-12-12 10:23:04,195 [INFO] Invoking model models/gemini-3.5-flash (attempt 1/3, temp=0.7)...
+2026-12-12 10:23:56,121 [ERROR] Failed to parse LLM slide response as JSON: Expecting ',' delimiter: line 70 column 1 (char 6267). Raw content: ```json
+[
+  {
+    "slide_number": 1,
+    "title": "Prometheus Core Architecture & Foundational Engineering",
+    "subtitle": "Part 1/3: Masterclass on Time-Series Engine Mechanics, Configuration Topology, and Basic Instrumentation",
+    "layout": "title",
+    "bullets": [
+      "Decentralized Pull-Based Architecture: Decoupling telemetry generation from collection pipelines to ensure reliable infrastructure observability.",
+      "TSDB Engine Internals: 2-hour block chunking, Write-Ahead Logging (WAL), and memory-mapped append-only storage mechanics.",
+      "Enterprise Instrumentation Strategy: Standardizing OpenMetrics/Prometheus text formats across node, container, and application layers."
+    ],
+    "takeaway": "Laying a battle-tested foundational monitoring telemetry pipeline using native Prometheus primitives and optimized storage mechanics.",
+    "notes": "Welcome to Part 1 of the Prometheus Enterprise Series. Today we focus on core foundations: TSDB internals, scrape target topology, rule configuration, and security. As SREs and Cloud Architects, understanding these low-level primitives is crucial before attempting multi-cluster federation or long-term storage integrations."
+  },
+  {
+    "slide_number": 2,
+    "title": "Prometheus Architectural Foundations & Topologies",
+    "subtitle": "Core Engine Components, TSDB Storage Layout, and Scrape Target Mechanics",
+    "layout": "architecture",
+    "bullets": [
+      "Pull-Based Engine: HTTP/HTTPS fetch model executing periodic scrapes (`scrape_interval`, `scrape_timeout`) against `/metrics` HTTP endpoints.",
+      "TSDB Layout: 2-hour time-window blocks composed of Head block (in-memory/WAL), Chunk directories (compressed samples), inverted index files, and tombstone records.",
+      "Service Discovery & Target Mapping: Dynamic target resolution via `kubernetes_sd_configs` or file-based SD, coupled with `relabel_configs` for early label mutations.",
+      "Metric Primitives: Core data structures—Counter (monotonic), Gauge (fluctuating value), Histogram (server-side bucket counts), and Summary (client-side quantiles)."
+    ],
+    "takeaway": "Understanding TSDB chunking and relabeling mechanics is a prerequisite for scalable target discovery and memory control.",
+    "notes": "Slide 2 breaks down the engine components. Highlight how TSDB appends incoming samples into the Head block WAL first to guarantee persistence before writing chunks to disk every 2 hours. Emphasize that relabeling happens *before* metric ingestion, which is vital for dropped-label optimizations."
+  },
+  {
+    "slide_number": 3,
+    "title": "Securing Prometheus Deployments & Target Scraping",
+    "subtitle": "TLS Encryption, Web Configuration, RBAC, and Secret Management",
+    "layout": "security",
+    "bullets": [
+      "Transport Security (mTLS): Enforcing TLS 1.3 on `web-config.yml` (server) and configuring `tls_config` with CA certificates for target scraping.",
+      "Credential Management: Abstracting bearer tokens, basic auth, and OAuth2 credentials using Vault/Kubernetes secrets rather than plain-text `prometheus.yml` values.",
+      "Endpoint Microsegmentation: Restricting access to `/metrics` endpoints via NetworkPolicies (Calico/Cilium) and sidecar proxy authentication.",
+      "Administrative API Hardening: Disabling unsafe flags (`--web.enable-lifecycle`, `--web.enable-admin-api`) unless guarded by authenticated reverse proxies."
+    ],
+    "takeaway": "Defense-in-depth requires strict TLS/mTLS verification, secret abstraction, and restricted admin API surfaces.",
+    "notes": "Security is frequently neglected in basic Prometheus setups. Point out that enabling `--web.enable-lifecycle` without an OAuth proxy leaves the server vulnerable to unauthorized remote HTTP reloads or shutdowns. Emphasize native TLS configurations via web-config."
+  },
+  {
+    "slide_number": 4,
+    "title": "SRE Operational Runbooks & Diagnostic Tooling",
+    "subtitle": "Scrape Loop Latency, Target DOWN Triage, TSDB Recovery, and Promtool",
+    "layout": "troubleshooting",
+    "bullets": [
+      "Configuration Validation: Continuous integration pipelines enforcing static checks using `promtool check config` and `promtool check rules`.",
+      "Target DOWN Triage: Querying `up == 0`, analyzing `scrape_duration_seconds`, and monitoring `scrape_samples_post_metric_relabeling` for cardinality spikes.",
+      "TSDB Corruption Recovery: Repairing WAL corruption after ungraceful shutdowns using `promtool tsdb analyze` and selective WAL segment purging.",
+      "OOM Prevention & Triage: Guarding against head block churn via `--storage.tsdb.retention.size` and analyzing high-cardinality series with `topk()` queries."
+    ],
+    "takeaway": "Automated configuration validation via `promtool` and proactive telemetry profiling prevent TSDB OOM crashes and missing scrape targets.",
+    "notes": "When incident response hits, SREs must know how to use `promtool` for instant verification. Discuss a real scenario: a massive deployment causing high label cardinality, spiking memory, and leading to an OOM crash. Explain how WAL recovery handles ungraceful restarts."
+  },
+  {
+    "slide_number": 5,
+    "title": "Strategic 6-Month Foundational Mastery Roadmap",
+    "subtitle": "Phased Implementation of Core Prometheus Architecture & Fleet Instrumentation",
+    "layout": "roadmap",
+    "bullets": [
+      "Months 1-2 (Baseline Deployment): Deploy Prometheus Operator/Helm, integrate `promtool` into CI/CD, and establish basic Node Exporter & kube-state-metrics.",
+      "Months 3-4 (Discovery & Standardisation): Implement dynamic Service Discovery, standardize global label schemas, and deploy basic PromQL alert rules.",
+      "Months 5-6 (Hardening & Storage Optimization): Enforce mTLS across target scrapers, implement `web-config.yml` security, and tune TSDB retention flags."
+    ],
+    "takeaway": "A structured adoption path guarantees standardized metric labels, secure telemetry transport, and enterprise-grade operational readiness.",
+    "notes": "Wrap up Part 1 with a concrete execution plan. Advise the team to complete this 6-month foundational phase before attempting long-term retention solutions like Thanos or Cortex, which will be covered in Parts 2 and 3."
+  
+]
+```
+2026-12-12 10:23:56,121 [INFO] Generating mock research data for topic: Prometheus | Part: 1
+2026-12-12 10:23:56,121 [INFO] Writing study guide and notes...
+2026-12-12 10:23:56,122 [INFO] Generating PPTX for 'Prometheus - Part 1' using python-pptx...
+2026-12-12 10:23:56,148 [INFO] Successfully generated beautiful presentation at: /home/runner/work/devops_learning_pipeline/devops_learning_pipeline/prometheus/part1/presentation/prometheus-part1.pptx
+2026-12-12 10:23:56,148 [INFO] Compiling PDF for topic 'Prometheus - Part 1' using fpdf2...
+2026-12-12 10:23:56,748 [INFO] Successfully generated beautiful PDF guide at: /home/runner/work/devops_learning_pipeline/devops_learning_pipeline/prometheus/part1/pdf/prometheus-part1.pdf
+2026-12-12 10:23:56,748 [INFO] Pruning old study manuals and presentations from workspace...
+2026-12-12 10:23:56,751 [INFO] Deleted old asset: grafana/part3/pdf/grafana-part3.pdf
+2026-12-12 10:23:56,754 [INFO] Deleted old asset: grafana/part3/presentation/grafana-part3.pptx
+2026-12-12 10:23:56,754 [INFO] Writing metadata.json records...
+2026-12-12 10:23:56,755 [INFO] Progress updated: Prometheus (Part 1) marked completed. Completion: 37.41%
+2026-12-12 10:23:56,755 [INFO] ============================================================
+2026-12-12 10:23:56,755 [INFO]             DEVOPS LEARNING PIPELINE DASHBOARD
+2026-12-12 10:23:56,755 [INFO] ============================================================
+2026-12-12 10:23:56,755 [INFO]  Completion Status: [===========-------------------] 37.41%
+2026-12-12 10:23:56,755 [INFO]  Completed Topics:  55 / 147
+2026-12-12 10:23:56,755 [INFO]  Next Topic Up:     Prometheus (Part 2)
+2026-12-12 10:23:56,755 [INFO] ------------------------------------------------------------
+2026-12-12 10:23:56,755 [INFO]  Last Studied:      Prometheus (Part 1)
+2026-12-12 10:23:56,755 [INFO] ============================================================
+2026-12-12 10:23:56,755 [INFO] Initiating automated email delivery to: ashusharma181996@gmail.com...
+2026-12-12 10:23:56,757 [INFO] Connecting to SMTP server: smtp.gmail.com:587...
+2026-12-12 10:23:56,901 [INFO] Performing SMTP login authentication...
+2026-12-12 10:23:57,075 [INFO] Transmitting email payload...
+2026-12-12 10:23:59,139 [INFO] Successfully delivered study guides to your mailbox.
+2026-12-12 10:23:59,140 [INFO] Initiating Git check-in for topic: Prometheus (Part 1) at root /home/runner/work/devops_learning_pipeline/devops_learning_pipeline
+2026-12-12 10:23:59,140 [INFO] Staging files...
