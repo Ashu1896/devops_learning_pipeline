@@ -1,0 +1,12 @@
+{
+  "topic": "Prometheus",
+  "part": 2,
+  "generated_at": "2026-12-16T09:04:28.857255",
+  "dry_run": false,
+  "engine": "gemini",
+  "files": {
+    "notes": "/prometheus/part2/notes/summary.md",
+    "pdf": "/prometheus/part2/pdf/prometheus-part2.pdf",
+    "presentation": "/prometheus/part2/presentation/prometheus-part2.pptx"
+  }
+}
