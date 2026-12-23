@@ -1,0 +1,12 @@
+{
+  "topic": "ELK Stack",
+  "part": 1,
+  "generated_at": "2026-12-23T00:02:16.737489",
+  "dry_run": false,
+  "engine": "gemini",
+  "files": {
+    "notes": "/elk-stack/part1/notes/summary.md",
+    "pdf": "/elk-stack/part1/pdf/elk-stack-part1.pdf",
+    "presentation": "/elk-stack/part1/presentation/elk-stack-part1.pptx"
+  }
+}
