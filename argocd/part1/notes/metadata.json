@@ -1,0 +1,12 @@
+{
+  "topic": "ArgoCD",
+  "part": 1,
+  "generated_at": "2027-01-02T01:01:15.952009",
+  "dry_run": false,
+  "engine": "gemini",
+  "files": {
+    "notes": "/argocd/part1/notes/summary.md",
+    "pdf": "/argocd/part1/pdf/argocd-part1.pdf",
+    "presentation": "/argocd/part1/presentation/argocd-part1.pptx"
+  }
+}
